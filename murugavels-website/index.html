@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MURUGAVELS – Soup Powders & Masala</title>
+<meta name="description" content="Murugavels soup powders and masala products inspired by traditional Indian flavours. Order on WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Mukta:wght@400;600&family=Playfair+Display:wght@800;900&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* ===== FRONT-END CSS (edit colours here) ===== */
+:root{--forest:#06241a;--leaf:#5C8D45;--gold:#C9A24A;--gold2:#8f6b22;--ink:#F3EBD3;--bg:#031610;--card:#0b2d21;--muted:#b3c4b9;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+:root:not([data-theme="light"]){}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Mukta,'Noto Sans Tamil',system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#0b4030 0,#052619 35%,#020e09 100%) fixed;overflow-x:hidden}
+h2{background:linear-gradient(90deg,#f1dca0,#c9a24a);-webkit-background-clip:text;background-clip:text;color:transparent}.dark h3,.card h3,.values b,.feat h3{color:#f1dca0}h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--gold);cursor:pointer;font:600 16px Mukta,sans-serif;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:linear-gradient(135deg,#e6cb86,#c9a24a 50%,#8f6b22);color:#1a1205;border-color:#e6cb86;box-shadow:0 6px 22px rgba(201,162,74,.28)}
+.ghost{background:transparent;color:inherit}
+.hero .ghost,.dark .ghost{color:#F7F3E8}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(3,22,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold2);color:#F3EBD3;padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+header img{height:46px;filter:drop-shadow(0 0 8px rgba(201,162,74,.4))}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover{color:var(--gold)}
+#burger{display:none;margin-left:auto;background:none;border:2px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 12px;font-size:20px}
+@media(max-width:860px){#burger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#031610;flex-direction:column;padding:20px;gap:16px}nav.open{display:flex}}
+/* hero */
+.hero{--mx:70%;--my:40%;background:radial-gradient(circle at var(--mx) var(--my),rgba(201,162,74,.28),transparent 28%),radial-gradient(circle at 75% 40%,#0f5a41 0,#062a1e 45%,#020d09 100%);color:#F3EBD3;padding:90px 0 110px;overflow:hidden;position:relative;border-bottom:2px solid var(--gold2)}.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65));}.hero .wrap{position:relative;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.8vw,4.3rem);background:linear-gradient(180deg,#fff4cf,#c9a24a 70%,#8f6b22);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(201,162,74,.2)}
+.hero p{max-width:52ch;color:#dfe9e2}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.stage{perspective:1000px;text-align:center;position:relative;padding:30px 0 50px}.ring{position:absolute;inset:4% 6%;border:1px solid rgba(201,162,74,.55);border-radius:50%;box-shadow:0 0 90px rgba(201,162,74,.3),inset 0 0 70px rgba(201,162,74,.15);transition:transform .15s}.ring.r2{inset:14% 16%;border-style:dashed;opacity:.5}.lf{position:absolute;width:46px;height:70px;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#7fb55f,#1c5b3a);box-shadow:0 8px 18px rgba(0,0,0,.5);transition:transform .15s;opacity:.9}.floor{position:absolute;left:20%;right:20%;bottom:18px;height:26px;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%);filter:blur(4px)}
+.packet{position:relative;width:min(380px,80%);border-radius:10px;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-14deg));transform-style:preserve-3d;box-shadow:30px 40px 60px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,74,.25);animation:float 6s ease-in-out infinite;transition:transform .12s ease-out;-webkit-box-reflect:below 4px linear-gradient(transparent 72%,rgba(255,255,255,.18))}
+@keyframes float{50%{translate:0 -12px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.packet{animation:none}html{scroll-behavior:auto}}
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.about p{max-width:62ch}
+.values{display:grid;gap:14px}
+.values div{background:var(--card);border-left:5px solid var(--leaf);padding:16px 20px;border-radius:8px}
+.values b{font-family:Fraunces,serif;font-size:1.2rem;display:block}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+/* products */
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(11,61,46,.14);display:flex;flex-direction:column}
+.pic{background:radial-gradient(circle,#16503a,#04170f 75%);display:grid;place-items:center;aspect-ratio:1;position:relative}
+.card{transition:box-shadow .3s,border-color .3s;border:1px solid rgba(201,162,74,.25);perspective:800px}.card:hover{box-shadow:0 18px 50px rgba(201,162,74,.22);border-color:var(--gold)}.pic img{width:78%;box-shadow:12px 18px 24px rgba(0,0,0,.5);transition:transform .12s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,-8deg))}
+.soon{width:62%;aspect-ratio:3/4;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(160deg,#14634a,#052017);color:#f1dca0;transition:transform .12s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,-8deg));display:grid;place-items:center;text-align:center;padding:14px;font-family:Fraunces,serif;font-weight:700;box-shadow:12px 18px 24px rgba(0,0,0,.3)}
+.soon small{display:block;font:400 13px Mukta;opacity:.8;margin-top:6px}
+.card .in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+details{font-size:14.5px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+dt{font-weight:600}dd{margin:0}
+.card .btn{margin-top:auto;text-align:center}
+/* dark sections */
+.dark{background:radial-gradient(circle at 20% 0,#0e4a35,var(--forest) 60%);color:#F3EBD3;border-top:1px solid var(--gold2)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.feat div{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,74,.4);border-radius:14px;padding:22px}
+.feat svg{width:38px;height:38px;stroke:var(--gold);fill:none;stroke-width:1.6;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:s;margin:30px 0}
+.steps li{list-style:none;border:1px solid rgba(201,162,74,.3);background:var(--card);padding:22px;border-radius:14px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e6cb86,#8f6b22);color:#1a1205;font-weight:700;margin-bottom:10px}
+.steps{padding:0}
+.nature{background:linear-gradient(rgba(3,22,16,.85),rgba(3,22,16,.85)),repeating-linear-gradient(60deg,#14634a 0 2px,transparent 2px 22px);color:#F7F3E8;text-align:center}
+.nature p{max-width:64ch;margin:0 auto}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+address{font-style:normal}
+form{display:grid;gap:12px;background:var(--card);padding:22px;border-radius:16px}
+label{font-weight:600;font-size:15px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #9bb0a4;border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+.err{color:#c0392b;font-size:14px;min-height:1em}
+#ok{font-weight:600;color:var(--leaf)}
+iframe{width:100%;height:240px;border:0;border-radius:12px;margin-top:16px}
+footer{background:#020d09;border-top:2px solid var(--gold2);color:#dfe9e2;padding:48px 0 28px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+footer img{height:52px;margin-bottom:10px}
+footer a{display:block;text-decoration:none;margin:4px 0}footer a:hover{color:var(--gold)}
+footer h3{font-size:1.05rem;color:var(--gold)}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:16px;text-align:center}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.packet.logo3d{width:min(520px,96%);border-radius:0;box-shadow:none;-webkit-box-reflect:unset;filter:drop-shadow(0 30px 28px rgba(0,0,0,.65)) drop-shadow(0 0 30px rgba(201,162,74,.35))}.stage{padding:50px 0 60px}
+:root{--card:#082a1e;--forest:#04201a}
+.t,.ta,.btn small,nav small{font-family:'Noto Sans Tamil',Mukta,sans-serif}
+.t{display:block;font-size:.5em;font-weight:600;margin-top:.35em;line-height:1.4}
+h1 .t{font-size:.42em;color:#f1dca0;-webkit-text-fill-color:#f1dca0}h1 .sub{display:block;font:500 .3em Fraunces,serif;letter-spacing:.04em;color:#c9d8cd;-webkit-text-fill-color:#c9d8cd;margin-top:.5em}
+.ta{display:block;color:#e6cb86;font-size:.95em;margin-top:.15em}p.ta{margin:.2em 0 1em}
+.btn{text-align:center;line-height:1.25}.btn small{display:block;font-size:12px;font-weight:600;opacity:.85}
+nav a{text-align:center;line-height:1.2;font-size:15px}nav small{display:block;font-size:11px;color:#e6cb86;font-weight:400}nav .btn small{color:#1a1205}
+@media(max-width:860px){nav a{text-align:left}}
+.cl{list-style:none;padding:0;margin:14px 0}.cl li{margin:10px 0}.cl span{display:block;font-size:13px;color:var(--muted)}.cl a{font-size:1.15rem;font-weight:600;color:#f1dca0;text-decoration:none;word-break:break-all}.cl a:hover{color:#fff}
+footer a,address a{text-decoration:none}
+body::before{content:'';position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#glow{position:fixed;left:0;top:0;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;pointer-events:none;z-index:40;background:radial-gradient(circle,rgba(201,162,74,.16),rgba(40,160,100,.07) 45%,transparent 70%);will-change:transform}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.hero h1,.hero p,.hero .btns{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}.hero p{animation-delay:.25s}.hero .btns{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(#000 0 28px,transparent 28px calc(100% - 28px),#000 calc(100% - 28px));opacity:.55;pointer-events:none;z-index:1}
+section:not(.hero):not(.dark):not(.nature){background:transparent}
+.values div,.steps li{backdrop-filter:blur(4px)}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero p,.hero .btns{animation:none}}
+
+/* ===== cinematic dark-green layer ===== */
+:root{--forest:#073b27;--bg:#052d1d;--card:#0b4a31}
+body{background:radial-gradient(ellipse at 50% -10%,#14704a 0,#08432c 40%,#031c12 100%) fixed!important}
+header{background:rgba(5,45,29,.9)!important}
+@media(max-width:860px){nav{background:#052d1d!important}}
+.pic{background:radial-gradient(circle,#228259,#07351f 75%)!important}
+section{border-top:1px solid rgba(201,162,74,.2)}
+#products{background:rgba(0,20,10,.28)}
+.dark{background:radial-gradient(circle at 20% 0,#14704a,#073b27 65%)!important}
+.nature{background:linear-gradient(rgba(4,36,23,.82),rgba(4,36,23,.82)),repeating-linear-gradient(60deg,#1c7a52 0 2px,transparent 2px 24px)!important}
+footer{background:#03160e!important}
+h2::after{content:'';display:block;width:72px;height:3px;margin-top:10px;background:linear-gradient(90deg,#e6cb86,#8f6b22);border-radius:3px}
+.nature h2::after{margin-inline:auto}
+a,a:hover,a:visited,.cl a,a[href^=tel],a[href^=mailto]{text-decoration:none!important}
+a[href^=tel]:hover,a[href^=mailto]:hover,.cl a:hover{color:var(--gold)}
+body::before{content:'';position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 40%,rgba(230,203,134,.12) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:sweep 7s ease-in-out 1.2s infinite}
+@keyframes sweep{to{background-position:150% 0}}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(#f1dca0,transparent 70%);pointer-events:none;opacity:0;z-index:0;animation:rise linear infinite}
+@keyframes rise{10%{opacity:.8}to{transform:translateY(-110vh);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(26px);filter:blur(6px)}}
+.hero h1{animation:up 1.1s .1s both}.hero p{animation:up 1.1s .5s both}.hero .btns{animation:up 1.1s .9s both}.stage{animation:up 1.4s .3s both}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero p,.hero .btns,.stage,.hero::before{animation:none}.dust{display:none}}
+
+/* ===== v5: greener, glow, floating products ===== */
+:root{--forest:#07472d;--bg:#063a25;--card:#0d5a3a}
+body{background:radial-gradient(ellipse at 50% -10%,#1b8a5a 0,#0a5636 40%,#04271a 100%) fixed!important}
+header{background:rgba(6,58,37,.92)!important}
+.dark{background:radial-gradient(circle at 20% 0,#1b8a5a,#08492e 65%)!important}
+#products{background:rgba(0,40,22,.35)}
+.pic{background:radial-gradient(circle,#2b9a68,#095a38 75%)!important}
+.feat div,.values div{background:rgba(255,255,255,.07)}
+.chips{list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:0;margin:18px 0 0}
+.chips li{border:1px solid var(--gold);color:#f1dca0;padding:5px 14px;border-radius:999px;font-size:14px;background:rgba(0,0,0,.2)}
+header img{filter:drop-shadow(0 0 10px rgba(230,203,134,.7))}
+.packet.logo3d{transform:translate(var(--tx,0px),var(--ty,0px)) rotateX(var(--rx,4deg)) rotateY(var(--ry,-14deg)) scale(var(--sc,1));filter:drop-shadow(0 30px 28px rgba(0,0,0,.65)) drop-shadow(0 0 38px rgba(230,203,134,.55)) drop-shadow(0 0 80px rgba(60,200,120,.35));cursor:pointer}
+.card h3,.values b,.feat h3{text-shadow:0 0 14px rgba(230,203,134,.45)}
+.card{box-shadow:0 12px 36px rgba(0,30,15,.5),0 0 0 1px rgba(201,162,74,.2)}
+.pic img{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(230,203,134,.45))}
+.card:nth-child(2) .pic img,.card:nth-child(2) .soon{animation-delay:-1.3s}.card:nth-child(3) .pic img{animation-delay:-2.6s}.card:nth-child(4) .pic img,.card:nth-child(4) .soon{animation-delay:-3.8s}
+.soon{animation:float 5s ease-in-out infinite;box-shadow:0 0 26px rgba(230,203,134,.4),12px 18px 24px rgba(0,0,0,.4)}
+.pic::after{content:'';position:absolute;bottom:6%;left:25%;right:25%;height:16px;background:radial-gradient(ellipse,rgba(0,0,0,.65),transparent 70%);animation:shd 5s ease-in-out infinite}
+@keyframes shd{50%{transform:scale(.75);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.pic img,.soon,.pic::after{animation:none}}
+
+/* ===== v6: deep dark green + masala showcase ===== */
+:root{--forest:#052e1d;--bg:#04251a;--card:#07402a}
+body{background:radial-gradient(ellipse at 50% -10%,#0b4a30 0,#06331f 40%,#021a10 100%) fixed!important}
+header{background:rgba(4,37,26,.94)!important}
+@media(max-width:860px){nav{background:#04251a!important}}
+.dark{background:radial-gradient(circle at 20% 0,#0b4a30,#052e1d 65%)!important}
+.pic{background:radial-gradient(circle,#13583a,#052a1a 75%)!important}
+.hero{background:radial-gradient(circle at var(--mx) var(--my),rgba(201,162,74,.26),transparent 28%),radial-gradient(circle at 75% 40%,#0a4a32 0,#052a1b 45%,#010a06 100%)!important}
+.nature{background:linear-gradient(rgba(3,30,20,.86),rgba(3,30,20,.86)),repeating-linear-gradient(60deg,#0f5c3b 0 2px,transparent 2px 24px)!important}
+#products{background:rgba(0,18,10,.4)}
+.lf{background:linear-gradient(135deg,#2f7a4a,#0d3d26)}
+.packet.logo3d{filter:drop-shadow(0 30px 28px rgba(0,0,0,.7)) drop-shadow(0 0 36px rgba(230,203,134,.5))}
+.feat div,.values div{background:rgba(0,0,0,.22)}
+.masala{background:radial-gradient(circle at 15% 50%,rgba(179,38,30,.28),transparent 45%),linear-gradient(135deg,#031d12,#08402a);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.big{font:700 1.5rem/1.3 Fraunces,serif;color:#f1dca0;text-shadow:0 0 18px rgba(230,203,134,.5)}
+.spices{position:relative;height:340px}
+.sp{position:absolute;filter:drop-shadow(0 0 16px rgba(230,203,134,.5)) drop-shadow(0 14px 14px rgba(0,0,0,.6));animation:float 5s ease-in-out infinite}
+.s1{width:130px;left:6%;top:8%}.s2{width:110px;left:40%;top:18%;rotate:18deg;animation-delay:-1.5s}.s3{width:120px;left:62%;top:58%;rotate:-15deg;animation-delay:-2.5s}.s4{width:100px;left:12%;top:66%;animation-delay:-3.5s}
+.soon small{letter-spacing:.05em}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}.spices{height:260px}}
+@media(prefers-reduced-motion:reduce){.sp{animation:none}}
+
+.orderform{max-width:640px;border:1px solid rgba(201,162,74,.4);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.orderform .note{margin:0;color:var(--muted);font-size:15px}
+.orow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid rgba(201,162,74,.25);border-radius:10px;background:rgba(0,0,0,.2)}
+.orow select{width:90px}
+#orows{display:grid;gap:8px}
+#ook{font-weight:600;color:#e6cb86}
+
+/* ===== v7: alignment + new masala art ===== */
+section>.wrap>h2,#order .wrap>h2{text-align:center}
+section>.wrap>h2::after{margin-inline:auto}
+#order .wrap{text-align:center}
+.steps{max-width:900px;margin-inline:auto}
+.steps li{text-align:center}
+.steps li::before{margin-inline:auto}
+.orderform{margin:0 auto;text-align:left}
+.orderform h3{text-align:center}
+.orderform .note{text-align:center}
+.orderform .btns{justify-content:center}
+#ook,.orderform .err{text-align:center}
+#grid{justify-content:center}
+.card .in{text-align:center;align-items:stretch}
+.card details{text-align:left}
+.feat{max-width:1000px;margin-inline:auto}
+.feat div{text-align:center}
+.feat svg{display:block;margin:0 auto 10px}
+.contact{align-items:start}
+.masala .mgrid{align-items:center}
+.masala .mgrid>div:last-child{text-align:center}
+.masala .chips,.masala .btns{justify-content:center}
+.spices{height:360px;max-width:380px;width:100%;margin:0 auto}
+.mring{position:absolute;inset:16% 16%;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);background:radial-gradient(circle,#0e5a3a,#031f13 75%);box-shadow:0 0 60px rgba(201,162,74,.35),inset 0 0 40px rgba(0,0,0,.6)}
+.mring img{width:78%;filter:drop-shadow(0 0 12px rgba(230,203,134,.6))}
+.p1{width:70px;left:6%;top:4%;rotate:20deg}.p2{width:80px;right:6%;top:6%;animation-delay:-1s}.p3{width:84px;right:0;top:46%;rotate:-20deg;animation-delay:-2s}.p4{width:96px;right:10%;bottom:2%;animation-delay:-3s}.p5{width:64px;left:12%;bottom:4%;rotate:-25deg;animation-delay:-1.6s}.p6{width:70px;left:0;top:44%;animation-delay:-2.6s}
+@media(max-width:860px){.hero .wrap{text-align:center}.hero .btns,.hero .chips{justify-content:center}.hero p{margin-inline:auto}.spices{height:320px}}
+
+/* ===== v8: even rows, order list ===== */
+.feat{grid-template-columns:repeat(3,1fr)!important;max-width:1000px}
+.steps{grid-template-columns:repeat(4,1fr)!important;max-width:1120px!important}
+@media(max-width:980px){.feat,.steps{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){.feat,.steps{grid-template-columns:1fr!important}}
+.feat div,.steps li{height:100%}
+.osum{border:1px dashed var(--gold);border-radius:12px;padding:12px 16px;background:rgba(0,0,0,.25);font-size:15.5px}
+.osum b{color:#f1dca0}.osum ul{margin:6px 0;padding-left:20px}
+.osum .tot{font-weight:600;color:#f1dca0}
+iframe{height:300px!important}
+
+/* ===== v9: hero typography ===== */
+.hero .wrap>div:first-child{max-width:600px}
+.hero h1{font-family:'Playfair Display',Georgia,serif!important;font-weight:900;font-size:clamp(2.8rem,7.2vw,5.4rem)!important;letter-spacing:.05em;line-height:1.05;margin:0 0 18px;text-wrap:balance;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.hero h1 .sub{display:block;margin-top:16px;font:600 clamp(1.05rem,2.3vw,1.55rem)/1.35 Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;-webkit-text-fill-color:#e6cb86;color:#e6cb86;border-left:4px solid #c9a24a;padding-left:14px}
+.hero p{font:400 1.08rem/1.8 Poppins,sans-serif;color:#e8f0ea;max-width:50ch;margin:0 0 12px}
+.hero p:first-of-type{font-weight:500;font-size:1.2rem;color:#fff4cf}
+.hero .chips{margin:20px 0 0}
+.hero .chips li{font:500 14px Poppins,sans-serif;letter-spacing:.03em}
+.hero .btn{font-family:Poppins,sans-serif;font-weight:600;letter-spacing:.03em}
+.hero .btns{margin-top:28px}
+@media(max-width:860px){.hero .wrap>div:first-child{max-width:none}.hero h1 .sub{border-left:0;padding-left:0;display:block}.hero p{margin-inline:auto}}
+
+/* ===== v10: solid, always-visible hero title ===== */
+.hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#fff4cf!important;color:#fff4cf!important;filter:none!important;opacity:1;position:relative;z-index:2;text-shadow:0 2px 0 #8f6b22,0 0 28px rgba(230,203,134,.5),0 8px 22px rgba(0,0,0,.65)}
+.hero h1 .sub{-webkit-text-fill-color:#e6cb86!important;color:#e6cb86!important;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+
+/* ===== v11: bright golden title with shadow ===== */
+.hero h1{-webkit-text-fill-color:#ffd54a!important;color:#ffd54a!important;text-shadow:0 1px 0 #fff0a8,0 3px 0 #b8861b,0 5px 0 #8a6210,0 9px 14px rgba(0,0,0,.75),0 16px 30px rgba(0,0,0,.55),0 0 34px rgba(255,205,70,.55)}
+.hero h1 .sub{-webkit-text-fill-color:#ffe08a!important;color:#ffe08a!important;text-shadow:0 2px 0 #7a5410,0 4px 12px rgba(0,0,0,.7)}
+
+/* ===== v12: uniform product photos on warm white ===== */
+.pic{background:#FBF5E6!important;overflow:hidden}
+.pic img{width:100%!important;height:100%!important;object-fit:cover;box-shadow:none!important;animation:none!important;filter:none!important;transform:none!important;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.05)!important}
+.pic::after{display:none!important}
+
+/* ===== v13: floating packets, no card button ===== */
+.pic{background:#FBF5E6!important;overflow:hidden}
+.pic img{width:auto!important;height:80%!important;object-fit:contain;box-shadow:none!important;transform:none!important;filter:drop-shadow(0 16px 14px rgba(70,45,10,.35))!important;animation-name:float!important;animation-duration:5s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important;animation-delay:0s!important}
+.card:nth-child(2) .pic img{animation-delay:-1.3s!important}.card:nth-child(3) .pic img{animation-delay:-2.6s!important}.card:nth-child(4) .pic img{animation-delay:-3.8s!important}
+.card:hover .pic img{transform:scale(1.04)!important}
+.pic::after{display:block!important;bottom:5%;left:30%;right:30%;height:14px;background:radial-gradient(ellipse,rgba(70,45,10,.5),transparent 70%)!important}
+@media(prefers-reduced-motion:reduce){.pic img,.pic::after{animation:none!important}}
+
+/* ===== v13: floating product photos ===== */
+.pic img{animation:float 5s ease-in-out infinite!important}
+.card:nth-child(2) .pic img{animation-delay:-1.3s!important}.card:nth-child(3) .pic img{animation-delay:-2.6s!important}.card:nth-child(4) .pic img{animation-delay:-3.8s!important}
+@media(prefers-reduced-motion:reduce){.pic img{animation:none!important}}
+
+/* ===== v14: make product photos always visible ===== */
+.pic{position:relative!important;display:block!important;aspect-ratio:1/1;width:100%;overflow:hidden;background:#FBF5E6!important}
+.pic img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;display:block;opacity:1!important}
+
+/* ===== v15: aligned product cards ===== */
+#grid{align-items:stretch}
+.card .in{align-items:stretch;text-align:center}
+.card .in p{min-height:3.3em;display:flex;align-items:flex-start;justify-content:center}
+.card details{margin-top:auto;text-align:center}
+.card details dl{display:inline-grid;text-align:left}
+
+/* ===== v16: strict 2-line descriptions ===== */
+.card .in p{font-size:15px;line-height:1.6;height:3.2em;min-height:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-align:center}
+
+/* ===== v16: three-line descriptions ===== */
+.card .in p{min-height:4.95em;max-height:4.95em;overflow:hidden;display:block;text-align:center;line-height:1.65}
+
+.card .in p{max-width:206px;margin-inline:auto;max-height:none;overflow:visible}
+
+.card .in p{text-wrap:balance}
+
+/* ===== v17: + / - quantity buttons ===== */
+.oname{font-weight:600;color:#f1dca0}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#e6cb86,#c9a24a 50%,#8f6b22);color:#1a1205;font:700 22px/1 Poppins,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .15s}
+.qty button:hover{transform:scale(1.1)}.qty button:active{transform:scale(.94)}
+.qty output{min-width:30px;text-align:center;font:700 1.2rem Poppins,sans-serif;color:#fff4cf}
+
+.qty .qin{width:76px!important;text-align:center;font:700 1.15rem Poppins,sans-serif;color:#fff4cf;padding:8px 6px!important;background:rgba(0,0,0,.3)}
+</style></head><body>
+<header><div class="wrap"><a href="#home"><img src="logo.png" alt="Murugavels logo"></a>
+<button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About Us</a><a href="#products">Our Products</a><a href="#order">Order Now</a><a href="#contact">Contact Us</a>
+<a class="btn gold" data-wa="Hello Murugavels, I would like to enquire about your products.">Order on WhatsApp</a></nav></div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap"><div>
+<h1>MURUGAVELS<span class="sub">Nature’s Goodness in Every Spoon</span></h1>
+<p>Soup powders and masala for your kitchen. Easy to cook, tasty to eat.</p><p>Try our range: Murungai Soup, Nandu Soup, Veg Soup and Chicken 65 Masala. Order in a few taps on WhatsApp.</p><ul class="chips"><li>Soup Powders</li><li>Masala Mixes</li><li>Easy WhatsApp Orders</li></ul>
+
+<div class="btns"><a class="btn gold" href="#products">Our Products</a><a class="btn ghost" data-wa="Hello Murugavels, I would like to enquire about your products.">Order on WhatsApp</a></div></div>
+<div class="stage"><i class="ring" data-d="-14"></i><i class="ring r2" data-d="18"></i><i class="lf" style="left:2%;top:12%;rotate:-30deg" data-d="34"></i><i class="lf" style="right:2%;top:30%;rotate:50deg;width:34px;height:52px" data-d="-40"></i><i class="lf" style="left:10%;bottom:12%;rotate:20deg;width:30px;height:46px" data-d="26"></i><i class="floor"></i><img class="packet logo3d" src="logo.png" alt="Murugavels logo"><img id="pk" hidden src="packet.jpg" alt=""></div></div></section>
+
+<section id="about"><div class="wrap about"><div>
+<h2>Our Story</h2>
+<p>Murugavels brings you soup powders and masala inspired by traditional Indian taste. Our products are Murungai Soup Powder, Nandu Soup Powder, Veg Soup Powder and Chicken 65 Masala.</p>
+
+<p>Good food starts with care. We want every home to enjoy tasty food from a brand they can trust.</p>
+</div>
+<div class="values"><div><b>Quality</b>We care about every packet.<br>We pay attention to taste and detail.</div><div><b>Tradition</b>Familiar Indian taste.<br>Flavours loved in Indian homes.</div><div><b>Trust</b>A long bond with our customers.<br>Honest, friendly service.</div></div></div></section>
+
+<section id="products"><div class="wrap"><h2>Our Products</h2><div id="grid"></div></div></section>
+
+<section class="masala" id="masala"><div class="wrap mgrid"><div class="spices"><div class="mring"><img id="mlogo" alt="Murugavels"></div><svg class="sp p1" viewBox="0 0 70 120"><defs><linearGradient id="gp1" x1="0" x2="1"><stop offset="0" stop-color="#e0392b"/><stop offset="1" stop-color="#7a120c"/></linearGradient></defs><path d="M34 14c24 2 34 26 30 52-3 22-14 40-32 52 6-16 4-32-8-48-10-14-8-34 10-56z" fill="url(#gp1)" stroke="#e6cb86" stroke-width="1.2"/><path d="M34 14c-2-6 0-10 6-12" stroke="#2f7a4a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><svg class="sp p2" viewBox="0 0 80 80"><polygon points="40.0,6.0 45.7,26.1 64.0,16.0 53.9,34.3 74.0,40.0 53.9,45.7 64.0,64.0 45.7,53.9 40.0,74.0 34.3,53.9 16.0,64.0 26.1,45.7 6.0,40.0 26.1,34.3 16.0,16.0 34.3,26.1" fill="#7a3b12" stroke="#e6cb86" stroke-width="1.5"/><circle cx="40" cy="40" r="7" fill="#3b1a06" stroke="#e6cb86"/></svg><svg class="sp p3" viewBox="0 0 80 80"><path d="M8 42C18 12 56 4 74 12 64 42 36 66 8 42z" fill="#0f5a37" stroke="#e6cb86" stroke-width="1.5"/><path d="M8 42C30 30 50 22 70 14" stroke="#e6cb86" stroke-width="1.2" fill="none"/></svg><svg class="sp p4" viewBox="0 0 100 60"><g stroke="#e6cb86" stroke-width="1.2"><rect x="6" y="14" width="88" height="16" rx="8" fill="#8a4a1e" transform="rotate(-8 50 22)"/><rect x="10" y="34" width="84" height="15" rx="7.5" fill="#6b3513" transform="rotate(5 50 41)"/></g></svg><svg class="sp p5" viewBox="0 0 70 120"><defs><linearGradient id="gp5" x1="0" x2="1"><stop offset="0" stop-color="#e0392b"/><stop offset="1" stop-color="#7a120c"/></linearGradient></defs><path d="M34 14c24 2 34 26 30 52-3 22-14 40-32 52 6-16 4-32-8-48-10-14-8-34 10-56z" fill="url(#gp5)" stroke="#e6cb86" stroke-width="1.2"/><path d="M34 14c-2-6 0-10 6-12" stroke="#2f7a4a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><svg class="sp p6" viewBox="0 0 60 40"><circle cx="14" cy="22" r="10" fill="#1a1208" stroke="#e6cb86"/><circle cx="36" cy="14" r="9" fill="#1a1208" stroke="#e6cb86"/><circle cx="44" cy="30" r="8" fill="#1a1208" stroke="#e6cb86"/></svg></div><div>
+<h2>Upcoming Masalas</h2><p class="big">Bold, spicy and full of flavour.</p><p>New masalas are on the way. Message us on WhatsApp to be the first to know.</p>
+<ul class="chips"><li>More masalas soon</li></ul><div class="btns"><a class="btn gold" data-wa="Hello Murugavels, I would like to know about your upcoming masalas.">Ask about Masalas</a></div></div></div></section>
+
+<section class="dark" id="why"><div class="wrap"><div class="feat">
+<div><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9z"/><path d="M12 21V11"/></svg><h3>Traditional taste</h3>Familiar flavours from Indian kitchens.</div>
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Easy cooking</h3>Made for everyday use at home.</div>
+<div><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><h3>Clear packets</h3>Clear product name and details.</div>
+<div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Direct service</h3>Order and ask questions on WhatsApp.</div>
+<div><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Best delivery</h3>We help you get your order. Confirm delivery details with us on WhatsApp.</div>
+<div><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3z"/><path d="M9 20v-6h6v6"/></svg><h3>Made for families</h3>Simple, tasty food that everyone at home can enjoy.</div></div></div></div></section>
+
+<section id="order"><div class="wrap"><h2>How to Order</h2>
+<ol class="steps"><li><b>See our products.</b></li><li><b>Pick the soup powder or masala you want.</b></li><li><b>Send us a WhatsApp message.</b> We will confirm price, quantity, delivery and payment.</li><li><b>Receive your order.</b> We help arrange delivery as agreed with you.</li></ol>
+<form id="of" class="orderform" novalidate><h3>Place your order here</h3><p class="note">Choose what you want, add your details and send. Your order opens in WhatsApp (or email) and our team will confirm price, delivery and payment with you.</p>
+<div id="orows"></div>
+<div id="osum" class="osum" aria-live="polite"></div><label for="on">Your name</label><input id="on" autocomplete="name"><span class="err" id="eon"></span>
+<label for="op">Phone number</label><input id="op" type="tel" autocomplete="tel"><span class="err" id="eop"></span>
+<label for="oa">Delivery address</label><textarea id="oa" rows="3" autocomplete="street-address"></textarea><span class="err" id="eoa"></span>
+<span class="err" id="eoi"></span>
+<div class="btns"><button class="btn gold" type="submit">Place Order on WhatsApp</button><button class="btn ghost" type="button" id="omail">Send Order by Email</button></div><div id="ook" role="status"></div></form></div></section>
+
+<section class="nature"><div class="wrap"><h2>From Nature to Your Kitchen</h2>
+<p>Murugavels is inspired by the ingredients and tastes that make Indian cooking special.</p></div></section>
+
+<section id="contact"><div class="wrap"><h2>Contact Us</h2><div class="contact"><div>
+<h3>MURUGAVELS</h3>
+<address>AKS Complex, Kachara Medu,<br>Vellottamparappu Post,<br>Kodumudi Block and Taluk,<br>Erode District,<br>Tamil Nadu – 638154, India.</address>
+<ul class="cl"><li><span>Phone &amp; WhatsApp</span><a href="tel:9942018320">9942018320</a></li><li><span>Phone</span><a href="tel:8973708089">8973708089</a></li><li><span>Email</span><a href="mailto:murugavelsmasalas@gmail.com?subject=Enquiry%20for%20Murugavels">murugavelsmasalas@gmail.com</a></li><li><span>Instagram</span><a href="https://www.instagram.com/murugavels_masalas?xtok=ZG1ieGltcmQyb3Js" target="_blank" rel="noopener">@murugavels_masalas</a></li></ul>
+<div class="btns"><a class="btn gold" href="tel:9942018320">Call Us</a><a class="btn ghost" data-wa="Hello Murugavels, I would like to enquire about your products.">WhatsApp</a><a class="btn ghost" id="dir" target="_blank" rel="noopener">Directions</a></div>
+<iframe id="map" title="Murugavels location" loading="lazy"></iframe></div>
+<form id="f" novalidate><label for="n">Name</label><input id="n" autocomplete="name"><span class="err" id="en"></span>
+<label for="p">Phone Number</label><input id="p" type="tel" autocomplete="tel"><span class="err" id="ep"></span>
+<label for="pr">Product</label><select id="pr"></select>
+<label for="m">Message</label><textarea id="m" rows="3"></textarea>
+<button class="btn gold" type="submit">Send Enquiry</button><div id="ok" role="status"></div></form></div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="cols">
+<div><img src="logo.png" alt="Murugavels"><p>Soup powders and masala products inspired by traditional Indian flavours.</p></div>
+<div><h3>Quick links</h3><a href="#about">About Us</a><a href="#products">Our Products</a><a href="#order">Order Now</a><a href="#contact">Contact Us</a></div>
+<div><h3>Products</h3><div id="fp"></div></div>
+<div><h3>Visit & call</h3>AKS Complex, Kachara Medu, Vellottamparappu Post, Kodumudi, Erode, Tamil Nadu – 638154<a href="tel:9942018320">Phone &amp; WhatsApp: 9942018320</a><a href="tel:8973708089">Phone: 8973708089</a><a href="mailto:murugavelsmasalas@gmail.com?subject=Enquiry%20for%20Murugavels">murugavelsmasalas@gmail.com</a><a href="https://www.instagram.com/murugavels_masalas?xtok=ZG1ieGltcmQyb3Js" target="_blank" rel="noopener">Instagram: @murugavels_masalas</a><a id="dir2" target="_blank" rel="noopener">Get directions</a></div></div>
+<div class="copy"><p>Murugavels — Bringing Traditional Flavours Closer to Home.<br></p>
+<a href="#" data-d="Privacy Policy" style="display:inline;margin:0 8px">Privacy Policy</a><a href="#" data-d="Terms and Conditions" style="display:inline;margin:0 8px">Terms and Conditions</a>
+<p>© <span id="yr"></span> MURUGAVELS. All rights reserved.</p></div></div></footer>
+<a class="btn gold fab" data-wa="Hello Murugavels, I would like to enquire about your products.">WhatsApp</a>
+<div id="glow"></div><canvas id="fx"></canvas><dialog id="dlg" style="max-width:520px;border-radius:14px"><h3 id="dt"></h3><p id="db"></p><button class="btn gold" onclick="dlg.close()">Close</button></dialog>
+
+<script>
+/* ===== OWNER-EDITABLE CONFIG: change text, numbers, products here ===== */
+const CONFIG={
+ whatsapp:"919942018320",
+ address:"AKS Complex, Kachara Medu, Vellottamparappu Post, Kodumudi, Erode District, Tamil Nadu 638154, India",
+ // set image to a data/URL later; "packet" uses the uploaded Vegetable Soup packet
+ products:[
+  {name:"Murungai Soup Powder",desc:"A tasty murungai soup powder, easy to make and enjoy any day.",image:"murungai"},
+  {name:"Nandu Soup Powder",desc:"Soup powder with a rich coastal crab taste, easy to make at home.",image:"nandu",price:"₹25"},
+  {name:"Veg Soup Powder",desc:"A warm, comforting vegetable soup powder for everyday meals.",image:"packet"},
+  {name:"Chicken 65 Masala",desc:"A spicy masala mix for making the popular Chicken 65 at home.",image:"chicken",price:"₹40",weight:"100 g"}
+ ].map(p=>({price:"₹20",weight:"10 g",availability:"Yes",...p}))
+};
+const MAPLINK='https://www.google.com/maps/place/AKS+Complex/@11.1650244,77.8462913,18.24z/data=!4m6!3m5!1s0x3ba97f9bd3d7e13d:0x5f2f7aba57315524!8m2!3d11.1643409!4d77.8471313!16s%2Fg%2F11tf4tkl6q?entry=ttu&g_ep=EgoyMDI2MTAyNy4wIKXMDSoASAFQAw%3D%3D';
+const PACKET=document.getElementById('pk').src;
+const IMGS={nandu:'nandu.jpg',chicken:'chicken.jpg',murungai:'murungai.jpg'};
+const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const enq=n=>`Hello Murugavels, I would like to enquire about ${n}. Please share the price, available pack sizes, and delivery details.`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grid=document.getElementById('grid'),sel=document.getElementById('pr'),fp=document.getElementById('fp');
+sel.innerHTML='<option>General enquiry</option>';
+CONFIG.products.forEach(p=>{
+ const img=p.image?`<img src="${p.image==='packet'?PACKET:(IMGS[p.image]||esc(p.image))}" alt="${esc(p.name)} packet">`:`<div class="soon">${esc(p.name)}<small>${p.released?'Packet photo coming soon':'Upcoming'}</small></div>`;
+ grid.insertAdjacentHTML('beforeend',`<article class="card"><div class="pic">${img}</div><div class="in"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+ <details><summary>Details</summary><dl><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Weight</dt><dd>${esc(p.weight)}</dd><dt>Availability</dt><dd>${esc(p.availability)}</dd></dl></details></div></article>`);
+ sel.insertAdjacentHTML('beforeend',`<option>${esc(p.name)}</option>`);
+ fp.insertAdjacentHTML('beforeend',`<a href="#products">${esc(p.name)}</a>`);
+});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const q=encodeURIComponent(CONFIG.address);
+document.getElementById('dir').href=document.getElementById('dir2').href=MAPLINK;
+document.getElementById('map').src='https://maps.google.com/maps?q=11.1643409,77.8471313&z=17&output=embed';
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav'),b=document.getElementById('burger');
+b.onclick=()=>{const o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');b.setAttribute('aria-expanded',false)}};
+/* form: validates, then opens WhatsApp with the enquiry (no server needed) */
+f.onsubmit=e=>{e.preventDefault();const n=f.n.value.trim(),p=f.p.value.replace(/[\s-]/g,'');
+ en.textContent=n.length<2?'Please enter your name.':'';ep.textContent=/^(\+?91)?[6-9]\d{9}$/.test(p)?'':'Please enter a valid 10-digit mobile number.';
+ if(en.textContent||ep.textContent){ok.textContent='';return}
+ const msg=`Hello Murugavels, I am ${n} (${p}). Product: ${f.pr.value}. ${f.m.value.trim()}`;
+ ok.textContent='Thank you! Opening WhatsApp to send your enquiry...';window.open(wa(msg),'_blank','noopener');f.reset()};
+const D={"Privacy Policy":"We collect only the name, phone number and message you enter in the enquiry form, and use them solely to reply to your enquiry via WhatsApp. We do not sell your information.","Terms and Conditions":"Product information, prices, pack sizes and delivery are confirmed by the Murugavels team on WhatsApp before any order. This website does not process online payments."};
+document.querySelectorAll('[data-d]').forEach(a=>a.onclick=e=>{e.preventDefault();dt.textContent=a.dataset.d;db.textContent=D[a.dataset.d];dlg.showModal()});
+for(let i=0;i<26;i++){const d=document.createElement('i');d.className='dust';const s=2+Math.random()*5;d.style.cssText='left:'+Math.random()*100+'%;bottom:-10px;width:'+s+'px;height:'+s+'px;animation-duration:'+(9+Math.random()*12)+'s;animation-delay:'+Math.random()*10+'s';document.querySelector('.hero').appendChild(d)}
+(function(){const lg=document.querySelector('.logo3d');if(!lg||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+lg.addEventListener('mousemove',e=>{const r=lg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+lg.style.setProperty('--ry',x*40+'deg');lg.style.setProperty('--rx',-y*30+'deg');lg.style.setProperty('--tx',x*28+'px');lg.style.setProperty('--ty',y*20+'px');lg.style.setProperty('--sc','1.05')});
+lg.addEventListener('mouseleave',()=>['--ry','--rx','--tx','--ty','--sc'].forEach(k=>lg.style.removeProperty(k)))})();
+(function(){const rows=document.getElementById('orows');
+CONFIG.products.forEach((p,i)=>{rows.insertAdjacentHTML('beforeend','<div class="orow"><span class="oname">'+esc(p.name)+'</span><div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Decrease '+esc(p.name)+'">&minus;</button><input id="q'+i+'" class="qin" value="0" inputmode="numeric" maxlength="3" aria-label="Quantity for '+esc(p.name)+'"><button type="button" data-i="'+i+'" data-d="1" aria-label="Increase '+esc(p.name)+'">+</button></div></div>')});
+rows.addEventListener('click',e=>{const bt=e.target.closest('button[data-d]');if(!bt)return;const inp=document.getElementById('q'+bt.dataset.i);const v=Math.max(0,Math.min(500,(parseInt(inp.value,10)||0)+ +bt.dataset.d));inp.value=v;inp.dispatchEvent(new Event('change'))});
+rows.addEventListener('change',e=>{if(e.target.classList.contains('qin'))e.target.value=Math.max(0,Math.min(500,parseInt(String(e.target.value).replace(/\D/g,''),10)||0))},true);
+
+function build(){const n=on.value.trim(),p=op.value.replace(/[\s-]/g,''),a=oa.value.trim();
+ eon.textContent=n.length<2?'Please enter your name.':'';eop.textContent=/^(\+?91)?[6-9]\d{9}$/.test(p)?'':'Please enter a valid 10-digit mobile number.';eoa.textContent=a.length<8?'Please enter your full delivery address.':'';
+ const items=CONFIG.products.map((x,i)=>[x.name,+document.getElementById('q'+i).value]).filter(x=>x[1]>0);
+ eoi.textContent=items.length?'':'Please choose at least one product.';
+ if(eon.textContent||eop.textContent||eoa.textContent||eoi.textContent)return null;
+ return 'Hello Murugavels, I would like to place an order.\n\nItems:\n'+items.map(x=>'- '+x[0]+' x '+x[1]).join('\n')+'\n\nName: '+n+'\nPhone: '+p+'\nAddress: '+a+'\n\nPlease confirm the price, delivery and payment details.'}
+of.onsubmit=e=>{e.preventDefault();const m=build();if(!m){ook.textContent='';return}ook.textContent='Opening WhatsApp. Press send to place your order.';window.open(wa(m),'_blank','noopener')};
+omail.onclick=()=>{const m=build();if(!m){ook.textContent='';return}ook.textContent='Opening your email app. Press send to place your order.';window.open('mailto:murugavelsmasalas@gmail.com?subject='+encodeURIComponent('New order from website')+'&body='+encodeURIComponent(m,'_blank'))}})();
+document.getElementById('mlogo').src=document.querySelector('header img').src;
+(function(){const s=document.getElementById('osum');function up(){const it=CONFIG.products.map((x,i)=>[x.name,+document.getElementById('q'+i).value]).filter(x=>x[1]>0);
+const tot=it.reduce((a,x)=>a+x[1],0);
+s.innerHTML=it.length?'<b>Your order list</b><ul>'+it.map(x=>'<li>'+esc(x[0])+' &times; '+x[1]+'</li>').join('')+'</ul><div class="tot">'+it.length+' product'+(it.length>1?'s':'')+', '+tot+' pack'+(tot>1?'s':'')+' in total</div>':'<b>Your order list</b><br>No products chosen yet. Pick a quantity above.'}
+CONFIG.products.forEach((x,i)=>document.getElementById('q'+i).addEventListener('change',up));up()})();
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+</script></body></html>
